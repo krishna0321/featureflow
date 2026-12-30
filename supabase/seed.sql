@@ -1,0 +1,2 @@
+-- No account, key, or private tenant data is seeded here.
+-- Demonstration examples are isolated in the application's public demo.

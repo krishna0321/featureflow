@@ -1,0 +1,34 @@
+{
+  "name": "featureflow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @featureflow/web",
+    "build": "npm run build -w @featureflow/web",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p api/tsconfig.json",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:browser": "playwright test",
+    "audit:production": "npm audit --omit=dev --audit-level=high",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run test:api && npm run build",
+    "build:netlify": "npm run build && node scripts/netlify-headers.mjs && node scripts/check-artifact.mjs",
+    "api": "node --env-file-if-exists=.env api/server.ts",
+    "test:api": "node --test api/http.test.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "zod": "^4.0.0"
+  }
+}
